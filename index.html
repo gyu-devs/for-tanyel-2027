@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>for Tanyel ♡ • 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Gaegu:wght@400;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Soft Dreamy Watercolor Backdrop & Confetti Canvas -->
+  <div class="watercolor-bg" aria-hidden="true">
+    <div class="wash wash-1"></div>
+    <div class="wash wash-2"></div>
+    <div class="wash wash-3"></div>
+  </div>
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+  <main class="diary-shell">
+    <!-- ==================== ACT 0: GIFT BOX UNBOXING ==================== -->
+    <section id="intro-screen" class="screen screen-active" aria-label="New Year Gift Box">
+      <div class="intro-whisper">for Tanyel &middot; 2027</div>
+
+      <div class="intro-story">
+        <h1 id="intro-headline" class="intro-headline">whoever sent you this...</h1>
+        <p id="intro-subline" class="intro-subline"></p>
+      </div>
+
+      <!-- Real Pinterest Gift Box + Mochi Peeking & Popping Out! -->
+      <div id="gift-stage" class="gift-stage state-0" role="button" tabindex="0" aria-label="Tap the gift box">
+        <span class="sparkle sp-1" aria-hidden="true">✦</span>
+        <span class="sparkle sp-2" aria-hidden="true">♡</span>
+        <span class="sparkle sp-3" aria-hidden="true">✧</span>
+        <span class="sparkle sp-4" aria-hidden="true">✦</span>
+
+        <div class="gift-shadow"></div>
+
+        <!-- Mochi popping out from INSIDE the gift box -->
+        <div class="gift-mochi-wrap">
+          <img id="gift-mochi-img" class="gift-mochi-img" src="assets/art/capy-star.png" alt="Mochi the Capybara" />
+        </div>
+
+        <!-- Gift Box Bottom Base (Pinterest illustration) -->
+        <div class="gift-base-wrap">
+          <img class="gift-base-img" src="assets/art/gift-base.png" alt="" />
+          <!-- Hand-tied cream paper tag -->
+          <div class="paper-tag">
+            <span class="tag-hole"></span>
+            <span class="tag-text">for Tanyel ♡</span>
+          </div>
+        </div>
+
+        <!-- Gift Box Top Lid + Bow (Pinterest illustration, lifts & pops open!) -->
+        <div class="gift-lid-wrap">
+          <img class="gift-lid-img" src="assets/art/gift-lid.png" alt="Pastel Gift Box" />
+        </div>
+      </div>
+
+      <div class="intro-footer">
+        <p id="intro-prompt" class="tap-whisper">tap the gift box to peek</p>
+        <button id="begin-btn" class="soft-pill-btn primary hidden" type="button">
+          say hi to Mochi ♡
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== MAIN COZY STATIONERY ROOM ==================== -->
+    <section id="room-screen" class="screen" aria-label="Mochi's Cozy Space">
+      <!-- Minimal Airy Header -->
+      <header class="diary-header">
+        <div class="header-left">
+          <span class="diary-title">for Tanyel ♡</span>
+        </div>
+
+        <!-- 5 Soft Keepsake Dots (tap any unlocked dot to revisit!) -->
+        <nav class="keepsake-dots" aria-label="Unlocked surprises">
+          <button class="k-dot active" data-idx="0" type="button" title="1. Gentle Pats"><span class="dot-inner"></span></button>
+          <button class="k-dot" data-idx="1" type="button" title="2. Snack Time"><span class="dot-inner"></span></button>
+          <button class="k-dot" data-idx="2" type="button" title="3. Warm Bath"><span class="dot-inner"></span></button>
+          <button class="k-dot" data-idx="3" type="button" title="4. Bloom Orchids"><span class="dot-inner"></span></button>
+          <button class="k-dot" data-idx="4" type="button" title="5. New Year Letter"><span class="dot-inner"></span></button>
+        </nav>
+
+        <div class="header-right">
+          <button id="music-toggle" class="tiny-icon-btn" type="button" aria-label="Toggle lullaby music" title="Cozy lullaby">
+            <span id="music-glyph">♪</span>
+          </button>
+          <button id="album-btn" class="tiny-icon-btn album-pill" type="button" aria-label="Open Keepsakes">
+            <span id="album-count">0/5</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Mochi's Handwritten Dialogue Note -->
+      <div class="note-wrap">
+        <p id="mochi-note" class="mochi-note">hi Tanyel~ can you pat my head a few times?</p>
+      </div>
+
+      <!-- Open Cozy Illustration Canvas -->
+      <div id="play-canvas" class="play-canvas mood-soft">
+        <!-- Subtle Night Sky Stars (for Task 5 Hug) -->
+        <div class="twilight-stars" aria-hidden="true">
+          <span>✦</span><span>✧</span><span>✦</span><span>♡</span><span>✧</span><span>✦</span>
+        </div>
+
+        <!-- Floating Hearts / Sparkles Layer -->
+        <div id="particles-layer" class="particles-layer" aria-hidden="true"></div>
+
+        <!-- Task 3: Floating Soap Bubbles Layer -->
+        <div id="bubbles-layer" class="bubbles-layer hidden"></div>
+
+        <!-- Task 4: Blooming Watercolor Orchid Beside Mochi -->
+        <div id="orchid-grow-wrap" class="orchid-grow-wrap hidden" aria-hidden="true">
+          <img id="orchid-grow-img" class="orchid-grow-img" src="assets/art/orchid-bloom.png" alt="Blooming Orchids" />
+        </div>
+
+        <!-- Mochi the Capybara (Real Hand-Drawn Pinterest Art!) -->
+        <div id="mochi-stage" class="mochi-stage" role="button" tabindex="0" aria-label="Interact with Mochi">
+          <div id="pat-whisper" class="pat-whisper">tap or rub gently ♡</div>
+          <img id="mochi-art" class="mochi-art" src="assets/art/capy-star.png" alt="Mochi the Capybara" draggable="false" />
+          <div class="mochi-floor-shadow"></div>
+        </div>
+
+        <!-- Soft Minimal Counter Tag inside Canvas Bottom -->
+        <div id="step-counter" class="step-counter">0 / 5 pats</div>
+      </div>
+
+      <!-- Clean, Tactile Interaction Area (No Dashboard Clutter!) -->
+      <div class="interaction-area">
+        <!-- Task 1: Pat -->
+        <div id="ui-pat" class="task-ui">
+          <button id="btn-pat" class="soft-pill-btn warm" type="button">
+            pat Mochi gently ♡
+          </button>
+        </div>
+
+        <!-- Task 2: Feed 3 Cozy Snacks -->
+        <div id="ui-feed" class="task-ui hidden">
+          <div class="treat-row">
+            <button class="treat-card" data-treat="0" type="button">
+              <span class="treat-visual">🍊</span>
+              <span class="treat-name">sweet yuzu</span>
+            </button>
+            <button class="treat-card" data-treat="1" type="button">
+              <img class="treat-sticker" src="assets/art/snack-boba.png" alt="Boba tea" />
+              <span class="treat-name">cozy boba</span>
+            </button>
+            <button class="treat-card" data-treat="2" type="button">
+              <span class="treat-visual">🍓</span>
+              <span class="treat-name">berry mochi</span>
+            </button>
+          </div>
+          <p class="gentle-hint">tap each treat to feed Mochi</p>
+        </div>
+
+        <!-- Task 3: Warm Bath Bubbles -->
+        <div id="ui-bath" class="task-ui hidden">
+          <p class="gentle-hint bath-hint">tap all 6 floating bubbles around Mochi's warm bath</p>
+        </div>
+
+        <!-- Task 4: Bloom Orchids -->
+        <div id="ui-orchid" class="task-ui hidden">
+          <button id="btn-water" class="soft-pill-btn lilac" type="button">
+            water the orchids ✿
+          </button>
+          <p class="gentle-hint">3 gentle splashes to bloom Tanyel's favorite flowers</p>
+        </div>
+
+        <!-- Task 5: Hold to Hug -->
+        <div id="ui-hug" class="task-ui hidden">
+          <button id="btn-hug" class="hug-pill-btn" type="button">
+            <span id="hug-fill" class="hug-fill"></span>
+            <span id="hug-label" class="hug-label">press &amp; hold to hug Mochi ♡</span>
+          </button>
+          <p class="gentle-hint">hold for 2 seconds for Adi's New Year letter</p>
+        </div>
+
+        <!-- Free Play (After All 5 Unlocked) -->
+        <div id="ui-freeplay" class="task-ui hidden">
+          <div class="freeplay-row">
+            <button class="fp-btn" data-fp="pat" type="button">pat ♡</button>
+            <button class="fp-btn" data-fp="boba" type="button">boba</button>
+            <button class="fp-btn" data-fp="bath" type="button">bath</button>
+            <button class="fp-btn" data-fp="hug" type="button">hug</button>
+            <button class="fp-btn accent" data-fp="letter" type="button">letter</button>
+          </div>
+          <button id="open-keepsakes-link" class="text-link-btn" type="button">
+            revisit all 5 surprises &amp; photos ✦
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== REWARD OVERLAY ==================== -->
+  <div id="reward-overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="reward-title">
+    <div class="paper-modal">
+      <img class="modal-corner-orchid" src="assets/art/orchid-branch.png" alt="" aria-hidden="true" />
+
+      <div id="reward-kicker" class="modal-kicker">surprise 1 of 5</div>
+      <h2 id="reward-title" class="modal-title">our quiet moments</h2>
+      <p id="reward-desc" class="modal-desc"></p>
+
+      <div id="reward-content" class="modal-content"></div>
+
+      <div class="modal-actions">
+        <button id="reward-next-btn" class="soft-pill-btn primary" type="button">
+          continue with Mochi →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== KEEPSAKE ALBUM OVERLAY ==================== -->
+  <div id="album-overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-label="Keepsakes">
+    <div class="paper-modal album-modal">
+      <div class="album-top">
+        <div>
+          <div class="modal-kicker">keepsake box</div>
+          <h2 class="modal-title">Tanyel's 2027 Surprises</h2>
+        </div>
+        <button id="album-close" class="close-x" type="button" aria-label="Close">✕</button>
+      </div>
+      <div id="album-list" class="album-list"></div>
+    </div>
+  </div>
+
+  <!-- ==================== FULLSCREEN PHOTO LIGHTBOX ==================== -->
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Photo Preview">
+    <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Close photo">✕</button>
+    <figure class="lightbox-card">
+      <img id="lightbox-img" src="" alt="" />
+      <figcaption id="lightbox-cap"></figcaption>
+    </figure>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
